@@ -65,6 +65,16 @@ output "flexible_federated_credential_ids" {
   value       = { for k, v in azuread_application_flexible_federated_identity_credential.this : k => v.credential_id }
 }
 
+output "identifier_uris" {
+  description = "Map of service principal key to every identifier URI on its application, sorted: those given in identifier_uris and, when default_identifier_uri is set, the api://{client_id} the module minted. An application whose only one is the minted URI gives it as one(identifier_uris[key])."
+  value = {
+    for k in keys(var.service_principals) : k => sort(concat(
+      [for key, uri in azuread_application_identifier_uri.this : uri.identifier_uri if local.identifier_uris[key].spn == k],
+      [for key, uri in azuread_application_identifier_uri.default : uri.identifier_uri if key == k],
+    ))
+  }
+}
+
 output "published_app_role_ids" {
   description = "Map of service principal key to a map of app role logical name to its resolved role id."
   value = {

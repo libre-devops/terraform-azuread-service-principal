@@ -253,6 +253,7 @@ module "api_app" {
 | Name | Description |
 |------|-------------|
 | <a name="output_api_app_client_ids"></a> [api\_app\_client\_ids](#output\_api\_app\_client\_ids) | Resource API application client ids. |
+| <a name="output_api_app_identifier_uris"></a> [api\_app\_identifier\_uris](#output\_api\_app\_identifier\_uris) | Identifier URIs of the resource API, among them the api://{client\_id} the module minted. |
 | <a name="output_api_app_published_app_role_ids"></a> [api\_app\_published\_app\_role\_ids](#output\_api\_app\_published\_app\_role\_ids) | Resolved app role ids published by the resource API, keyed by role name. |
 | <a name="output_api_app_published_scope_ids"></a> [api\_app\_published\_scope\_ids](#output\_api\_app\_published\_scope\_ids) | Resolved permission scope ids published by the resource API, keyed by scope name. |
 | <a name="output_client_app_client_ids"></a> [client\_app\_client\_ids](#output\_client\_app\_client\_ids) | Client application client ids. |

@@ -164,7 +164,6 @@ No modules.
 | [time_static.client_certificate](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/static) | resource |
 | [time_static.client_secret](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/static) | resource |
 | [azuread_application_published_app_ids.well_known](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/data-sources/application_published_app_ids) | data source |
-| [azuread_client_config.current](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/data-sources/client_config) | data source |
 | [azuread_service_principal.msgraph](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/data-sources/service_principal) | data source |
 
 ## Inputs
@@ -187,6 +186,7 @@ No modules.
 | <a name="output_client_secrets"></a> [client\_secrets](#output\_client\_secrets) | Map of "<spn>\|<secret>" key to the secret key id, value and display name. Store these in a secret manager; they are only shown at creation. |
 | <a name="output_federated_credential_ids"></a> [federated\_credential\_ids](#output\_federated\_credential\_ids) | Map of "<spn>\|<credential>" key to the federated identity credential id. |
 | <a name="output_flexible_federated_credential_ids"></a> [flexible\_federated\_credential\_ids](#output\_flexible\_federated\_credential\_ids) | Map of "<spn>\|<credential>" key to the flexible federated identity credential id. |
+| <a name="output_identifier_uris"></a> [identifier\_uris](#output\_identifier\_uris) | Map of service principal key to every identifier URI on its application, sorted: those given in identifier\_uris and, when default\_identifier\_uri is set, the api://{client\_id} the module minted. An application whose only one is the minted URI gives it as one(identifier\_uris[key]). |
 | <a name="output_published_app_role_ids"></a> [published\_app\_role\_ids](#output\_published\_app\_role\_ids) | Map of service principal key to a map of app role logical name to its resolved role id. |
 | <a name="output_published_permission_scope_ids"></a> [published\_permission\_scope\_ids](#output\_published\_permission\_scope\_ids) | Map of service principal key to a map of permission scope logical name to its resolved scope id. |
 | <a name="output_service_principal_object_ids"></a> [service\_principal\_object\_ids](#output\_service\_principal\_object\_ids) | Map of service principal key to the service principal object id (the value to use in role assignments and group memberships). |

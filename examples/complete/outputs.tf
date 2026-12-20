@@ -3,6 +3,11 @@ output "api_app_client_ids" {
   value       = module.api_app.client_ids
 }
 
+output "api_app_identifier_uris" {
+  description = "Identifier URIs of the resource API, among them the api://{client_id} the module minted."
+  value       = module.api_app.identifier_uris
+}
+
 output "api_app_published_app_role_ids" {
   description = "Resolved app role ids published by the resource API, keyed by role name."
   value       = module.api_app.published_app_role_ids

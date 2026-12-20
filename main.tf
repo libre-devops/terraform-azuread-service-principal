@@ -1,5 +1,3 @@
-data "azuread_client_config" "current" {}
-
 locals {
   spns = var.service_principals
 

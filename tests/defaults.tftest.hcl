@@ -147,6 +147,44 @@ run "generic_app_role_assignment_escape_hatch" {
   }
 }
 
+# The api://{client_id} the module mints is only known once the application exists, so a caller
+# reads it back from identifier_uris rather than building it again.
+run "identifier_uris_give_back_the_minted_uri" {
+  # Applied against the mocks, so the client id, and the URI built from it, are known.
+  command = apply
+
+  override_resource {
+    target = azuread_application_registration.this
+    values = {
+      id        = "/applications/00000000-0000-0000-0000-0000000000b1"
+      client_id = "00000000-0000-0000-0000-0000000000b2"
+    }
+  }
+
+  variables {
+    service_principals = {
+      minted = { default_identifier_uri = true }
+      both   = { default_identifier_uri = true, identifier_uris = ["api://named.example"] }
+      none   = {}
+    }
+  }
+
+  assert {
+    condition     = one(output.identifier_uris["minted"]) == "api://00000000-0000-0000-0000-0000000000b2"
+    error_message = "An application whose only identifier URI is the minted one should give api://{client_id}."
+  }
+
+  assert {
+    condition     = output.identifier_uris["both"] == tolist(["api://00000000-0000-0000-0000-0000000000b2", "api://named.example"])
+    error_message = "identifier_uris should give the URIs the caller named and the minted one, sorted."
+  }
+
+  assert {
+    condition     = length(output.identifier_uris["none"]) == 0
+    error_message = "An application with no identifier URI should give an empty list, not leave its key out."
+  }
+}
+
 run "invalid_sign_in_audience_is_rejected" {
   command = plan
 
